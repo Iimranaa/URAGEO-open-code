@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """A4 · Transferability of a structural index to six sites: AUC, site bootstrap and placement null model.
 
-Index: weighted sum of illustrative 1-5 classes derived from fault-family and node distances (weights as in the model:
-N110-150 28.5, NS 5.8, N70 10.4, N30 2.8, nodes (F3) 18.3). For each site: AUC of the index (site cells vs background cells
+Indices (model v37, scores Rc 0-4 as in A1): 'structural' = the five fault-based layers with the revised AHP weights
+renormalised (N110-150 32.2, nodes (F3) 20.7, N70 11.2, NS 6.1, N30 2.9); 'full' = the seven layers including the
+binary host condition F4 (20.7) and the granite layer F1 (6.1). For each site: AUC of the index (site cells vs background cells
 of the host zone), mean index, and a placement null model: the site footprint is translated over a grid of offsets, excluding
 offsets that overlap any site or leave the host zone, and the observed mean index is compared with the translated means.
 Holm correction over all (index x site) tests.
@@ -17,11 +18,12 @@ import numpy as np
 from gis_tools import *
 
 D = load_layers(); S = load_sites()
-WTS = {'N110-150': 28.5, 'NS': 5.8, 'N70': 10.4, 'N30': 2.8, 'Nodes': 18.3}
-Rc = {k: reclass(D[k]) for k in WTS}
+WTS = {'N110-150': 32.2, 'NS': 6.1, 'N70': 11.2, 'N30': 2.9, 'Nodes': 20.7}
+Rc = {k: score04(D[k], (500, 1000, 2000, 4000) if k == 'Nodes' else (250, 500, 1000, 2000)) for k in WTS}
 structural = sum(WTS[k] * Rc[k] for k in WTS) / sum(WTS.values())
-host_bonus = np.where(D['host'] == 0, 1.0, 0.0)                      # illustrative stand-in for the host-continuity factor
-index = {'structural': structural, 'structural+host': 0.85 * structural + 0.15 * 5 * host_bonus}
+F4 = host_binary(D['host']); F1 = score04(D['granite'], (20000, 40000, 60000, 80000))
+full = (sum(WTS[k] * Rc[k] for k in WTS) + 20.7 * F4 + 6.1 * F1) / (sum(WTS.values()) + 20.7 + 6.1)
+index = {'structural': structural, 'full': full}
 zone = D['host'] <= 6000
 
 # six "sites": pits of the main area, old workings, and four external circles (here fictitious)

@@ -62,6 +62,12 @@ Each script has a header explaining its purpose, inputs and outputs, and can be 
 All scripts were run successfully on the synthetic data with Python 3.13 (numpy 2.5, scipy 1.18, pandas 3.0, matplotlib 3.11, rasterio 1.5, geopandas 1.2, shapely 2.2, scikit-learn 1.9).
 They have **not** been validated on other operating systems.
 
+## Version history
+
+* **1.2.0** (27 December 2026): the scripts of A1, A4 and S5 now implement model v37. In versions 1.0.0 and 1.1.0 they still used the previous weighting (variant V14), although this file already described v37. Borehole identifiers of the synthetic table replaced by fictitious prefixes; block validation with margins and drift added to A3; coordinate system, source of the A4 grids and citation metadata corrected.
+* **1.1.0** (18 November 2026): regional index grids of A4 added.
+* **1.0.0** (17 November 2026): first archived version.
+
 ## Licences
 
 Code: MIT (`LICENSE`). Synthetic data: CC0 (`data_synthetic/LICENSE-DATA.txt`). Regional grids of A4: CC BY 4.0.

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """S3 · ACP des trois indicateurs d’oxydoréduction (pas à pas, éboulis Kaiser/Horn, charges, biplot, 731 vs 31)
 Figures produites : S3-01 à S3-05
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python S3_acp.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python S3_acp.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

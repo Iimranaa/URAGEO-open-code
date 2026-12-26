@@ -1,0 +1,28 @@
+{
+ "title": "URAGEO open code: reference scripts and synthetic data for four articles on uranium favourability and the Tarat Formation (Tim Mersoï Basin, Niger)",
+ "upload_type": "software",
+ "version": "1.2.0",
+ "license": "MIT",
+ "description": "Reference Python scripts (AHP weighting, weighted overlay, rigid-shift and placement null models, geostatistics of borehole data) and synthetic data accompanying four manuscripts on the URAGÉO uranium favourability model (Tim Mersoï Basin, Niger). The borehole, pit and site data belong to TSUMCO and are not included; the only real data are three regional index grids of article A4, derived from the SIGU fault base (TSUMCO data, used with the company's authorisation).",
+ "creators": [
+  {
+   "name": "Hamza Ibrahim, Imrana",
+   "affiliation": "Sergo Ordzhonikidze Russian State University for Geological Prospecting (MGRI)",
+   "orcid": "0009-0008-3424-2557"
+  },
+  {
+   "name": "Egorova, Irina V.",
+   "affiliation": "Sergo Ordzhonikidze Russian State University for Geological Prospecting (MGRI)"
+  }
+ ],
+ "keywords": [
+  "uranium",
+  "prospectivity mapping",
+  "AHP",
+  "weighted overlay",
+  "geostatistics",
+  "null model",
+  "Tim Mersoi Basin",
+  "Niger"
+ ]
+}

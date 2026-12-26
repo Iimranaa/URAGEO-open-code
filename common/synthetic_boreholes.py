@@ -53,7 +53,7 @@ def make(seed=SEED):
     # principal components of the three indices (computed here, as in the original table)
     Z = np.c_[oxy, sulf, mo]; Z = (Z - Z.mean(0)) / Z.std(0)
     w, V = np.linalg.eigh(np.cov(Z.T)); V = V[:, ::-1]; PC = Z @ V
-    pre = rng.choice(['TMRI', 'TK', 'TO', 'COGE', 'TAMR'], N, p=[.94, .035, .019, .003, .003])
+    pre = rng.choice(['SA', 'SB', 'SC', 'SD', 'SE'], N, p=[.80, .08, .06, .03, .03])   # fictitious prefixes
     hid = [f'{p}_{i:04d}' for i, p in enumerate(pre)]
     def cls(a):
         return np.where(a == 0, 'Faible', np.where(a < np.quantile(a[a > 0], .7), 'Modere', 'Eleve'))

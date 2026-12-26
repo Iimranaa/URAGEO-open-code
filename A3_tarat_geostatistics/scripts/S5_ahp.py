@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """S5 · Méthode AHP : matrice de comparaison par paires, poids, cohérence (CR), stabilité Monte-Carlo
 Figures produites : S5-01 à S5-03
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python S5_ahp.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python S5_ahp.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ import geopandas as gpd, shapely
 d = load()
 # ---------- S5 AHP
 names=['F4','N110-150','F3','N70','F1','NS','N30']
-A=np.array([[1,1,2,3,5,5,7],[1,1,2,3,5,5,7],[1/2,1/2,1,2,4,4,6],[1/3,1/3,1/2,1,2,2,4],[1/5,1/5,1/4,1/2,1,1,3],[1/5,1/5,1/4,1/2,1,1,3],[1/7,1/7,1/6,1/4,1/3,1/3,1]])
+A=np.array([[1,1/2,1,2,4,4,6],[2,1,2,3,5,5,7],[1,1/2,1,2,4,4,6],[1/2,1/3,1/2,1,2,2,4],[1/4,1/5,1/4,1/2,1,1,3],[1/4,1/5,1/4,1/2,1,1,3],[1/6,1/7,1/6,1/4,1/3,1/3,1]])  # v37 (binary F4, revised judgements)
 RI={3:.58,4:.90,5:1.12,6:1.24,7:1.32,8:1.41}
 def ahp(A):
     n=len(A); gm=np.prod(A,axis=1)**(1/n); w=gm/gm.sum(); lam=np.linalg.eigvals(A).real.max(); ci=(lam-n)/(n-1); return gm,w,lam,ci,ci/RI[n]
@@ -34,7 +34,7 @@ for (r,c),cell in t.get_celld().items():
     if r==0: cell.set_facecolor('#E8EDF6')
 a=ax[1]; cc=[NAVY,NAVY,CU,TEAL,GREY,GREY,GREY]; a.barh(range(7),100*w,color=cc)
 for i,x in enumerate(w): a.text(100*x+.4,i,f'{100*x:.1f} %',va='center')
-a.set_yticks(range(7)); a.set_yticklabels(names); a.invert_yaxis(); a.set_xlabel('poids (%)'); a.set_xlim(0,34); a.set_title('Poids obtenus')
+a.set_yticks(range(7)); a.set_yticklabels(names); a.invert_yaxis(); a.set_xlabel('poids (%)'); a.set_xlim(0,40); a.set_title('Poids obtenus')
 fig.suptitle('S5-02 · De la matrice aux poids',fontweight='bold'); fig.tight_layout(); save(fig,'S5_AHP','S5-02_Calcul_des_poids')
 # consistency illustration
 fig,ax=plt.subplots(1,2,figsize=(12,4.6)); a=ax[0]
@@ -50,8 +50,8 @@ for _ in range(5000):
     for i,j in zip(*iu):
         k=nearest(A[i,j])+rng.choice([-1,0,1]); k=min(max(k,0),16); B[i,j]=ladder[k]; B[j,i]=1/ladder[k]
     g_,w_,l_,c_,r_=ahp(B); W.append(w_); CR.append(r_)
-W=np.array(W); CR=np.array(CR); top2=np.mean([set(np.argsort(-w_)[:2])=={0,1} for w_ in W]); okcr=(CR<.1).mean()
-RES['ahp_mc']=dict(n=5000,cr_ok=okcr,top2=top2,pct=np.percentile(W,[2.5,50,97.5],axis=0).tolist(),cr_pct=np.percentile(CR,[5,50,95]).tolist())
+W=np.array(W); CR=np.array(CR); top1=np.mean([int(np.argmax(w_))==1 for w_ in W]); okcr=(CR<.1).mean()  # top1: share of draws in which N110-150 keeps the largest weight
+RES['ahp_mc']=dict(n=5000,cr_ok=okcr,top1_N110=top1,pct=np.percentile(W,[2.5,50,97.5],axis=0).tolist(),cr_pct=np.percentile(CR,[5,50,95]).tolist())
 print(RES['ahp_mc'])
 a=ax[1]; bp=a.boxplot(100*W,vert=False,tick_labels=names,whis=(2.5,97.5),showfliers=False,patch_artist=True)
 for p_ in bp['boxes']: p_.set_facecolor('#C9D3E6')

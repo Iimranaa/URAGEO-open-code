@@ -26,7 +26,7 @@ def save(fig, folder, name):
     p = FIG + folder + '/' + name + '.png'
     fig.savefig(p, bbox_inches='tight', facecolor='white'); plt.close(fig); return p
 def load():
-    """Borehole table with accumulation indices, thickness, roof depth and PCA scores."""
+    """Borehole table with accumulation indices, thickness, depth to top and PCA scores."""
     return pd.read_csv(CSV_DONNEES)
 LAB={'acc_oxy':'Oxy-hydroxydes','acc_sulf':'Sulfures','acc_mo':'Matière organique','acc_carb':'Carbonates','puiss_m':'Épaisseur Tarat (m)','toit_m':'Profondeur du toit (m)','x':'X (m)','y':'Y (m)'}
 NOTE="Source : jeu de sondages (synthétique par défaut)."

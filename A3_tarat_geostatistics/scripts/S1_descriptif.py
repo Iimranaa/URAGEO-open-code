@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """S1 · Statistiques descriptives des variables de base (histogrammes, QQ-plots, zéros et manquants)
 Figures produites : S1-01, S1-02, S1-03
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python S1_descriptif.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python S1_descriptif.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

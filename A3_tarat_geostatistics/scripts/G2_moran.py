@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """G2 · Autocorrélation spatiale : I de Moran global, diagramme de Moran, corrélogramme
 Figures produites : G2-01 à G2-03
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python G2_moran.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python G2_moran.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

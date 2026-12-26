@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """G6 · Cartes de krigeage (épaisseur, toit, PC1) et rasters GeoTIFF
 Figures produites : G6-01 à G6-03 + krigeage_*.tif
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python G6_krigeage.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python G6_krigeage.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

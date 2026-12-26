@@ -44,8 +44,14 @@ def auc(index, pos, neg):
     a = index[pos]; b = index[neg]; r = rankdata(np.r_[a, b])
     return float((r[:len(a)].sum() - len(a) * (len(a) + 1) / 2) / (len(a) * len(b)))
 
-def reclass(dist, breaks=(250, 500, 1000, 2000)):
-    """Illustrative 1-5 classes from a distance raster (5 = closest). The real thresholds come from the model (see the thesis and the ArcMap guides)."""
-    c = np.ones_like(dist); 
-    for score, b in zip((5, 4, 3, 2), breaks): c[(dist <= b) & (c == 1)] = score
+def score04(dist, breaks=(250, 500, 1000, 2000)):
+    """Reclassified score Rc from 4 (closest) to 0 (farthest), as in the URAGEO model (A1, Table 1).
+    Default breaks: fault families (<= 250 m: 4; 250-500: 3; 0.5-1 km: 2; 1-2 km: 1; > 2 km: 0).
+    Nodes (F3): (500, 1000, 2000, 4000). Granites (F1): (20000, 40000, 60000, 80000)."""
+    c = np.zeros_like(dist)
+    for score, b in zip((4, 3, 2, 1), breaks): c[(dist <= b) & (c == 0)] = score
     return c
+
+def host_binary(host_dist):
+    """F4, binary host condition (model v37): 4 where the host (or a unit above it) is mapped, 0 elsewhere."""
+    return np.where(host_dist == 0, 4.0, 0.0)

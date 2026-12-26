@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """S2 · Corrélations de Pearson et Spearman, IC 95 %, nuages de points, sous-échantillon à 31 sondages
 Figures produites : S2-01 à S2-04
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages).
-Lancer :  python S2_correlations.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV.
+Lancer :  python S2_correlations.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

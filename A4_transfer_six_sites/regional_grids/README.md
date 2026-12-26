@@ -1,6 +1,6 @@
 # Regional index grids of article A4 (real data, derived from the SIGU fault base and geological maps)
 
-Three GeoTIFFs, EPSG:30732 (WGS 84 / UTM 32N), 100 m cells, window 240–370 km E × 1 920–2 090 km N (1 300 × 1 700 cells), float32, no-data −9999:
+Three GeoTIFFs, EPSG:30732 (Nord Sahara 1959 / UTM zone 32N), 100 m cells, window 240–370 km E × 1 920–2 090 km N (1 300 × 1 700 cells), float32, no-data −9999:
 
 | File | Content (A4, Table 2) |
 |---|---|

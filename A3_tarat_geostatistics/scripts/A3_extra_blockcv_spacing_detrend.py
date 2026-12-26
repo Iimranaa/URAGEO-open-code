@@ -35,7 +35,7 @@ def refit(XY,z,detr=False):
     H,G,N=evario(XY,z); nm,f,p,_=fit(H,G,N); return nm,f,p
 def skill(pred,z,ref): return 1-np.mean((pred-z)**2)/np.mean((ref-z)**2)
 R={}
-VARS={'puiss_m':'thickness','toit_m':'roof depth','PC1':'PC1'}
+VARS={'puiss_m':'thickness','toit_m':'depth to top','PC1':'PC1'}
 # ---- 1. spatial block CV with per-fold variogram refit + buffer
 def blockcv(k,B,buf=0,refit_each=True):
     z=d[k].values.astype(float); bx=((d.x-d.x.min())//B).astype(int).values; by=((d.y-d.y.min())//B).astype(int).values

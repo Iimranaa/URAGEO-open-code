@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Rebuild the three regional index grids of article A4 (window 240-370 km E, 1920-2090 km N, EPSG:30732, 100 m cells).
 
-Inputs (not distributed here; published sources, see README.md):
+Inputs (not distributed here; the SIGU fault base belongs to TSUMCO, see README.md):
   URAGEO_FAULTS     regional fault base (SIGU), lines, EPSG:30732, field NOM_CLASSE
   URAGEO_GEOL_TM    geological map of the Air / Tim Mersoi area, polygons, fields TITRE and GROUPE
   URAGEO_GEOL_REG   regional geological map used for the binary host rule, polygons, fields TITRE and CLASSE

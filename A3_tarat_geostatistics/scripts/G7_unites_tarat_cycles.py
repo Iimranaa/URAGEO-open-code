@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """G7 · Unités du Tarat (U1 à U4/Madaouela) : épaisseurs, validation croisée RMSE et MAE, lecture séquentielle (cycles transgressifs / régressifs)
 Figures produites : G7-01 (carte FR/EN/RU : épaisseur des quatre unités, proportion de l'unité sommitale, lecture séquentielle), G7-02 (RMSE/MAE par unité et par méthode)
-Données : 09_CALCULS_STATISTIQUES_GEOSTATISTIQUES/01_Statistiques/Donnees/Tarat_731_donnees_calcul.csv (731 sondages)
+Données : data_synthetic/tarat_boreholes_synthetic.csv (731 sondages SIMULÉS) ; autre table : variable URAGEO_DATA_CSV
           strati_units_synthetic.csv (equivalent of the STRATI table: intervalles des unités du Tarat : codes 310 = U1, 320 = U2, 330 = U3, 340/344 = U4 Madaouela)
 Lecture séquentielle : à partir des milieux de dépôt de la colonne lithostratigraphique (AREVA NC Niger, 2009) ; ce sont des épaisseurs et une
 interprétation proposée (à valider par l'encadrant), PAS une mesure de faciès sur sondages.
 Hypothèse : une unité absente d'un sondage est exclue du calcul de cette unité (non remplacée par 0).
-Lancer :  python G7_unites_tarat_cycles.py      (résultats dans 05_CARTES_FINALES/_recalcul_scripts/ ; voir commun_calculs.py)
+Lancer :  python G7_unites_tarat_cycles.py      (résultats dans outputs/A3 ; voir commun_calculs.py)
 """
 import sys
 from pathlib import Path

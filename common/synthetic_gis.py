@@ -7,7 +7,7 @@ real Arlit or Tim Mersoi geometry and do not come from TSUMCO. Pits are placed w
 cells close to N110-150 faults and to fault nodes, so that the tests have something to detect; the result of the
 tests on this file is therefore illustrative of the METHOD only.
 
-Usage: python common/synthetic_gis.py      (writes data_synthetic/gis_synthetic.npz and pits_synthetic.csv)
+Usage: python common/synthetic_gis.py      (writes data_synthetic/gis_synthetic.npz and sites_synthetic.csv)
 """
 from pathlib import Path
 import numpy as np, pandas as pd
