@@ -15,7 +15,7 @@ jobs = [('A1', R / 'A1_URAGEO_favourability' / 'ahp_overlay_ablation.py'),
         ('A4', R / 'A4_transfer_six_sites' / 'transfer_auc_and_placement_null.py')]
 sc = R / 'A3_tarat_geostatistics' / 'scripts'
 names = ['S1_descriptif', 'S2_correlations', 'S3_acp', 'S4_bootstrap', 'S5_ahp', 'S6_woe_roc_example']
-if not quick: names += ['G1_echantillonnage', 'G2_moran', 'G3_gi_lisa', 'G4_variogrammes', 'G5_validation_croisee', 'G6_krigeage', 'G7_unites_tarat_cycles', 'A3_extra_blockcv_spacing_detrend']
+if not quick: names += ['G1_echantillonnage', 'G2_moran', 'G3_gi_lisa', 'G4_variogrammes', 'G5_validation_croisee', 'G6_krigeage', 'G7_unites_tarat_cycles', 'A3_extra_blockcv_spacing_detrend', 'A3_extra2_margin_drift_removed']
 jobs += [('A3', sc / (n + '.py')) for n in names]
 failed = []
 for tag, p in jobs:

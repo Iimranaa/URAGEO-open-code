@@ -7,8 +7,8 @@ Reference scripts and **synthetic** data accompanying four manuscripts on uraniu
 |---|---|---|
 | `A1_URAGEO_favourability` | A1 · URAGÉO weighted-overlay favourability model | AHP weights and consistency, Monte-Carlo stability of the judgements, reclassification into scores 0–4, weighted overlay, top 10 %, AUC, ablation, variants V14/V15, share of pits in the top 10 %/20 % against a rigid-shift null model |
 | `A2_structural_null_model` | A2 · Fault directions and nodes as controls | Rigid-shift null model for the association between fault families / nodes and mining units, Holm correction |
-| `A3_tarat_geostatistics` | A3 · Geostatistics of 731 Tarat boreholes | Statistics (S1–S5, S6 reduced to a WoE/ROC worked example) and geostatistics (G1–G7): descriptive statistics, correlations, PCA, bootstrap, AHP, Moran, Gi*, variograms, kriging, leave-one-out and block cross-validation, unit thicknesses (RMSE/MAE), extra analyses |
-| `A4_transfer_six_sites` | A4 · Transferability to six sites | AUC per site, site bootstrap, placement null model, Holm correction; **`regional_grids/`: the three real regional index grids of A4 (derived from published maps) and the script that rebuilds them** |
+| `A3_tarat_geostatistics` | A3 · Geostatistics of 731 Tarat boreholes | Statistics (S1–S5, S6 reduced to a WoE/ROC worked example) and geostatistics (G1–G7): descriptive statistics, correlations, PCA, bootstrap, AHP, Moran, Gi*, variograms, kriging, leave-one-out and block cross-validation, unit thicknesses (RMSE/MAE), extra analyses, block validation with margins and linear drift (`A3_extra2_margin_drift_removed.py`) |
+| `A4_transfer_six_sites` | A4 · Transferability to six sites | AUC per site, site bootstrap, placement null model, Holm correction; **`regional_grids/`: the three real regional index grids of A4 (derived from the SIGU fault base and geological maps) and the script that rebuilds them** |
 
 ## Model version
 
@@ -31,7 +31,7 @@ the largest weight may differ by a few tenths of a percent from the published va
 * **To reproduce the articles with the real data** you need the original files and the written agreement of the data owner. Point the scripts to
   a table with the same columns (see `data_synthetic/tarat_boreholes_synthetic.csv`) with the environment variable `URAGEO_DATA_CSV`
   (and `URAGEO_STRATI_CSV` for the unit intervals, `URAGEO_GIS_DIR` for the rasters of A1, A2, A4).
-* **Exception: the regional grids of A4** (`A4_transfer_six_sites/regional_grids/`) are real derived data. They come only from published maps (SIGU fault base, geological maps of the Aïr / Tim Mersoï area), contain no TSUMCO data and are the grids on which Tables 3 and 4 of A4 were computed (added in version 1.1.0).
+* **Exception: the regional grids of A4** (`A4_transfer_six_sites/regional_grids/`) are real derived data. They are derived from the SIGU fault base (TSUMCO data, used with the company's authorisation) and from geological maps of the Aïr / Tim Mersoï area; they contain no borehole data and no pit outline. They are the grids on which Tables 3 and 4 of A4 were computed (added in version 1.1.0).
 * **Construction of the real factor rasters** (distance to fault families, nodes, host continuity, granite proximity and their classes) was done in
   ArcMap/QGIS and is described in the thesis and in the ArcMap guides; it is not scripted here. In A1, A2 and A4 the factors are simple reclassifications of synthetic
   distance rasters, so that only the statistical machinery is reproduced.

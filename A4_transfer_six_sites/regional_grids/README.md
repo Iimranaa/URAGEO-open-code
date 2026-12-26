@@ -1,4 +1,4 @@
-# Regional index grids of article A4 (real data, derived from published maps)
+# Regional index grids of article A4 (real data, derived from the SIGU fault base and geological maps)
 
 Three GeoTIFFs, EPSG:30732 (WGS 84 / UTM 32N), 100 m cells, window 240–370 km E × 1 920–2 090 km N (1 300 × 1 700 cells), float32, no-data −9999:
 
@@ -8,8 +8,8 @@ Three GeoTIFFs, EPSG:30732 (WGS 84 / UTM 32N), 100 m cells, window 240–370 km 
 | `A4_previous_full_index_100m.tif` | Previous full index: host by distance to the Carboniferous outcrop, previous weights |
 | `A4_structural_subindex_100m.tif` | Structural sub-index: five fault-based layers, revised weights renormalised |
 
-These are the grids on which Tables 3 and 4 of A4 were computed (AUC per site, placement null). They are derived only from published
-sources: the regional fault base (SIGU) and geological maps of the Aïr / Tim Mersoï area. They contain **no TSUMCO data**; the site footprints
+These are the grids on which Tables 3 and 4 of A4 were computed (AUC per site, placement null). They are derived from the regional
+fault base SIGU (TSUMCO data, used with the company's authorisation) and from geological maps of the Aïr / Tim Mersoï area. They contain **no borehole data**; the site footprints
 used in A4 (TSUMCO pits, COMINAK workings) are not distributed.
 
 `build_regional_grids.py` rebuilds the three grids from those maps (paths given by environment variables; see the header). Expected checks:
